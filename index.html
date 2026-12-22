@@ -11,60 +11,88 @@
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
 <link rel="stylesheet" href="styles.css">
+<meta name="theme-color" content="#07070d">
+<script src="globe.js" defer></script>
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
+<body class="home">
+<a class="skip" href="#more">Skip to content</a>
 <header><div class="wrap">
 <a class="brand" href="./"><img src="img/icon.png" alt="">Radiohop</a>
-<nav aria-label="Main"><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+<nav aria-label="Main"><a href="#more">Features</a><a href="#plus">Plus</a><a href="support.html">Support</a></nav>
 </div></header>
-<main id="main">
-<div class="wrap">
-<section class="hero">
-<div>
-<h1>Spin the globe. Hear the world.</h1>
-<p>Radiohop puts thousands of live radio stations on one globe, lit by the real sun. Stop on a city and hear what people there are listening to right now.</p>
-<span class="badge">Coming soon to iPhone</span>
-</div>
-<img class="shot" src="img/globe.jpg" width="1206" height="750" alt="The Radiohop globe, with an amber dot on each city that has live radio">
-</section>
+<main>
+<div id="story">
+<div class="stage">
+<canvas id="gl" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
+<img class="still" src="img/globe.jpg" width="1206" height="750" alt="The Radiohop globe, with an amber dot on each city that has live radio">
 
+<div class="panel hero" data-scene="0 .08">
+<svg class="mark" viewBox="208 228 608 568" aria-hidden="true"><path class="a" d="M532 572a120 120 0 0 1 240 0V752"/><path d="M252 452V752"/><path d="M252 572a120 120 0 0 1 120-120"/><path d="M532 272V752"/></svg>
+<h1>Spin the globe.<br>Hear the world.</h1>
+<p>Live radio from thousands of cities, on one globe lit by the real sun.</p>
+<p class="actions"><span class="badge">Coming soon to iPhone</span> <a href="#more">Skip the tour ›</a></p>
+</div>
+<div class="panel" data-scene=".17 .29">
+<h2><span id="count">19,000+</span><br>radio stations.</h2>
+<p>Live, from <span id="cities">3,000+</span> cities.</p>
+</div>
+<div class="panel" data-scene=".38 .50">
+<h2>Spin. Stop.<br>Listen.</h2>
+<p>Turn the globe and the nearest city is picked for you.</p>
+</div>
+<div class="panel" data-scene=".57 .78">
+<h2>Hop somewhere else.</h2>
+<p>Another place, another time of day.</p>
+</div>
+<div class="panel" data-scene=".85 .90">
+<h2>Keep every place<br>you hear.</h2>
+<p>Listen for three minutes to earn its passport stamp.</p>
+</div>
+<div class="panel" data-scene=".95 1.1">
+<h2>The world is on.</h2>
+<p class="actions"><span class="badge">Coming soon to iPhone</span></p>
+</div>
+<div class="stamps" aria-hidden="true"><svg class="stamp s1" data-tz="Asia/Tokyo" viewBox="0 0 200 200"><rect x="22" y="22" width="156" height="156"/><rect x="31" y="31" width="138" height="138" class="in2"/><text x="100" y="62" class="cc">JP</text><text x="100" y="95" class="nm">Tokyo</text><path d="M48 108h104"/><text x="100" y="130" class="date"></text><text x="100" y="150" class="time"></text></svg><svg class="stamp s2" data-tz="Asia/Kolkata" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="83" class="in2"/><text x="100" y="62" class="cc">IN</text><text x="100" y="95" class="nm">Mumbai</text><path d="M48 108h104"/><text x="100" y="130" class="date"></text><text x="100" y="150" class="time"></text></svg><svg class="stamp s3" data-tz="America/Sao_Paulo" viewBox="0 0 200 200"><path d="M100 6l84 47v94l-84 47-84-47V53z"/><path class="in2" d="M100 17l74 42v82l-74 42-74-42V59z"/><text x="100" y="62" class="cc">BR</text><text x="100" y="95" class="nm">Rio de Janeiro</text><path d="M48 108h104"/><text x="100" y="130" class="date"></text><text x="100" y="150" class="time"></text></svg></div>
+<div class="city" aria-hidden="true"><span></span><strong></strong><span></span></div>
+</div>
+</div>
+
+<div class="wrap" id="more">
 <section aria-labelledby="explore">
-<h2 id="explore">Explore</h2>
-<p>Every dot is a city. Turn the globe and the nearest city is picked for you, tap a dot, or search.</p>
-<dl>
-<div><dt>Spin to listen</dt><dd>Line up a city with the target and press play.</dd></div>
-<div><dt>Follow the sun</dt><dd>Jump to where it is breakfast, lunch, dinner or midnight right now.</dd></div>
-<div><dt>Surprise me</dt><dd>Land somewhere you would never have picked.</dd></div>
-<div><dt>Find your own</dt><dd>Search, save favourites, filter by language, genre, talk or music, and hop to a similar station somewhere else.</dd></div>
-</dl>
+<h2 id="explore" class="reveal">Explore.<br><em>Every dot is a city.</em></h2>
+<div class="bento">
+<div class="tile wide reveal"><h3>Follow the sun.</h3><p>Jump to where it is breakfast, lunch, dinner or midnight right now.</p><div class="sky" aria-hidden="true"></div></div>
+<div class="tile reveal"><h3>Surprise me.</h3><p>Land somewhere you would never have picked.</p></div>
+<div class="tile reveal"><h3>Find your own.</h3><p>Search, save favourites and filter by language, genre, talk or music.</p></div>
+<div class="tile wide reveal"><h3>Hop to a similar station.</h3><p>The same kind of sound, somewhere else.</p></div>
+</div>
 </section>
 
 <section class="split" aria-labelledby="play">
-<div>
-<h2 id="play">Collect and play</h2>
+<div class="reveal">
+<h2 id="play">Collect<br>and play.</h2>
 <h3>Passport stamps</h3>
 <p>Listen for three minutes in a new place to earn its stamp. No streaks, nothing to lose.</p>
-<h3 style="margin-top:28px">Guess where</h3>
+<h3>Guess where</h3>
 <p>A mystery station plays and you drop a pin. There is a new challenge every day, with Game Center leaderboards.</p>
 </div>
-<img class="phone" src="img/passport.jpg" width="644" height="1400" loading="lazy" alt="The Passport screen, showing city stamps from Cairo, Sydney, Nairobi and Rio de Janeiro">
+<img class="phone reveal" src="img/passport.jpg" width="644" height="1400" loading="lazy" alt="The Passport screen, showing city stamps from Cairo, Sydney, Nairobi and Rio de Janeiro">
 </section>
 
 <section aria-labelledby="daily">
-<h2 id="daily">Every day</h2>
-<dl>
-<div><dt>Fall asleep</dt><dd>Set the sleep timer.</dd></div>
-<div><dt>Wake up elsewhere</dt><dd>Wake to a station from a different city.</dd></div>
-<div><dt>What is this song?</dt><dd>Identify it, and look back at your latest songs.</dd></div>
-<div><dt>Live captions</dt><dd>Read what a station is saying. Not every station or language works.</dd></div>
-<div><dt>Widget, Siri and Shortcuts</dt><dd>Start listening without opening the app.</dd></div>
-</dl>
+<h2 id="daily" class="reveal">Every day.</h2>
+<div class="bento three">
+<div class="tile reveal"><h3>Fall asleep.</h3><p>Set the sleep timer.</p></div>
+<div class="tile reveal"><h3>Wake up elsewhere.</h3><p>Wake to a station from a different city.</p></div>
+<div class="tile reveal"><h3>What is this song?</h3><p>Identify it, and look back at your latest songs.</p></div>
+<div class="tile reveal"><h3>Live captions.</h3><p>Read what a station is saying. Not every station or language works.</p></div>
+<div class="tile wide reveal"><h3>Widget, Siri and Shortcuts.</h3><p>Start listening without opening the app.</p></div>
+</div>
 </section>
 
 <section aria-labelledby="plus">
-<div class="card">
-<h2 id="plus">Radiohop Plus</h2>
+<div class="tile plus reveal">
+<h2 id="plus">Radiohop Plus.</h2>
 <p class="price">Every station is free. Plus is one optional payment of £9.99, not a subscription.</p>
 <p>Prices in other countries are set by the App Store.</p>
 <ul>
@@ -80,15 +108,16 @@
 </div>
 </section>
 
-<section aria-labelledby="private">
-<h2 id="private">Private by design</h2>
+<section class="reveal" aria-labelledby="private">
+<h2 id="private">Private by design.</h2>
 <p>No account and no ads. Favourites, stamps and song history sync through your own iCloud. <a href="privacy.html">Read the privacy policy</a>.</p>
-<h2 style="margin-top:48px">Good to know</h2>
+<h3>Good to know</h3>
 <p>You need an internet connection, and mobile data charges may apply. In the United Kingdom, only UK stations are available because of radio licensing rules. Stations play from their own public streams, so some may be offline at times.</p>
 </section>
 </div>
 </main>
 <footer><div class="wrap">
+<p class="credits">City data from <a href="https://www.geonames.org">GeoNames</a> (CC BY 4.0). Map from <a href="https://www.naturalearthdata.com">Natural Earth</a>. Stations listed by <a href="https://www.radio-browser.info">Radio Browser</a>.</p>
 <span>© 2026 Divyam Gulati</span>
 <a href="support.html">Support</a>
 <a href="privacy.html">Privacy</a>

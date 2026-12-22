@@ -1,5 +1,5 @@
 # Radiohop site design
-Taken from the app (`Theme.swift`), not from outside references. Dark only, like the app.
+Taken from the app (`Theme.swift`, `GlobeShaders.metal`, the intro film). Dark only, like the app.
 
 ## Color
 - ink #07070D: page background
@@ -10,10 +10,10 @@ Taken from the app (`Theme.swift`), not from outside references. Dark only, like
 - hairline rgba(255,255,255,.14): borders
 
 ## Type
-System font (SF on Apple devices). 16/18/22/28/40–64px. Weights 400, 600, 800. Lines up to 65ch.
+System font (SF on Apple devices). Headlines 44–92px, bold, tight tracking. Body 18px. Lines up to 62ch.
 
 ## Space and shape
-8px scale, 80px between sections (56 on phones), 1080px content width. Radius 20px cards, 40px device screenshots. No shadows.
+8px scale, 120px between sections (80 on phones), 1080px content width. Bento tiles 28px radius. Frosted 52px top bar.
 
 ## Imagery
-Real app screenshots only. No station logos or well-known station names. No icon set, no emoji.
+A live WebGL globe (`globe.js`) with the app's map and city data, scroll-driven like the intro film, with a static picture when motion is reduced. Real screenshots. No station logos or station names. No emoji.
